@@ -1,0 +1,29 @@
+.tally {
+  display: block;
+  max-width: 100%;
+  height: 14px;
+  overflow: visible;
+  --state: var(--ember);
+}
+
+.lockout {
+  --state: var(--ice);
+}
+
+.up {
+  fill: none;
+  stroke: var(--rim);
+  stroke-width: 0.8;
+}
+
+.down {
+  fill: var(--state);
+}
+
+.track {
+  fill: var(--line);
+}
+
+.fill {
+  fill: var(--state);
+}

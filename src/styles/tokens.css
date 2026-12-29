@@ -1,0 +1,19 @@
+/* The only place colours, type sizes and spacing are defined. Colour means state and nothing else. */
+:root {
+  --ink: #101114;
+  --panel: #17191d;
+  --line: #2a2d33;
+  --rim: #747983; /* outlines that must be seen: 4.2:1 on ink */
+  --bone: #ece7dc;
+  --ash: #9b9a94;
+  --ember: #ff6a3d; /* fallen */
+  --ice: #8fc7e8; /* locked */
+  --mint: #7fd6a8; /* improved by a fix */
+
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+  --sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --step: 450ms;
+  --quick: 140ms;
+  --gutter: clamp(16px, 3vw, 40px);
+}

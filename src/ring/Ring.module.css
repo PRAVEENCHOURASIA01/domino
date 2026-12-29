@@ -1,0 +1,257 @@
+.ring {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--sans);
+  --state: var(--ember);
+}
+
+.lockout {
+  --state: var(--ice);
+}
+
+.guides ellipse {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.maybe {
+  stroke-dasharray: 5 5;
+}
+
+.on {
+  stroke: var(--state);
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+
+.on:not(.maybe) {
+  stroke-dasharray: 1;
+  animation: draw 240ms ease-out both;
+}
+
+.on.maybe {
+  animation: show 240ms ease-out both;
+}
+
+/* --- items --- */
+
+.item {
+  outline: none;
+}
+
+.account[role='button'] {
+  cursor: pointer;
+}
+
+.hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.item:focus-visible .hit {
+  stroke: var(--bone);
+  stroke-width: 2;
+}
+
+.selected .hit {
+  stroke: var(--ash);
+  stroke-width: 1.5;
+}
+
+.face {
+  fill: var(--panel);
+  stroke: var(--rim);
+  stroke-width: 1.5;
+}
+
+.behind {
+  fill: var(--ink);
+  stroke: var(--rim);
+  stroke-width: 1;
+}
+
+.middle {
+  stroke: var(--rim);
+  stroke-width: 1;
+}
+
+.account:hover .face {
+  stroke: var(--bone);
+}
+
+.wave {
+  font-family: var(--mono);
+  font-weight: 600;
+  fill: var(--bone);
+}
+
+.label {
+  fill: var(--ash);
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.account:hover .label {
+  fill: var(--bone);
+}
+
+.dot circle {
+  fill: var(--ink);
+  stroke: var(--rim);
+  stroke-width: 1.3;
+}
+
+.dot path {
+  stroke: var(--ash);
+}
+
+.empty {
+  opacity: 0.45;
+}
+
+.empty circle {
+  stroke-dasharray: 3 3;
+}
+
+/* --- states: colour, shape and number together --- */
+
+.start .dot circle,
+.start .face {
+  stroke: var(--state);
+  stroke-width: 2.4;
+}
+
+.start .dot path {
+  stroke: var(--state);
+}
+
+.start .slash {
+  stroke-width: 2.4;
+}
+
+.start .wave {
+  fill: var(--state);
+}
+
+.start .label,
+.down .label {
+  fill: var(--bone);
+}
+
+.better .face {
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+
+.better .wave {
+  fill: var(--mint);
+}
+
+.down .tile {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+}
+
+.attack .down .face,
+.attack .down .behind {
+  fill: var(--ember);
+  stroke: var(--ember);
+}
+
+.attack .down .wave {
+  fill: var(--ink);
+}
+
+.attack .down .tile {
+  transform: rotate(9deg);
+  animation: tip var(--step) cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+.lockout .down .face {
+  fill: var(--ink);
+  stroke: var(--ice);
+  stroke-width: 2;
+}
+
+.cross {
+  stroke: var(--ice);
+  stroke-width: 1.4;
+}
+
+.badge {
+  fill: var(--ink);
+}
+
+.lockout .down .wave {
+  fill: var(--ice);
+}
+
+.lockout .down .tile {
+  transform-origin: 50% 50%;
+  animation: shut var(--step) cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tip {
+  0%,
+  30% {
+    transform: rotate(0);
+    filter: none;
+  }
+  70% {
+    transform: rotate(15deg);
+    filter: drop-shadow(0 0 9px var(--ember));
+  }
+  100% {
+    transform: rotate(9deg);
+    filter: none;
+  }
+}
+
+@keyframes shut {
+  0%,
+  30% {
+    transform: scaleY(1);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scaleY(0.12);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on,
+  .down .tile {
+    animation: none !important;
+  }
+}

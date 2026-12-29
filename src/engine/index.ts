@@ -4,3 +4,4 @@ export { attack, impact, lockout, type AttackResult, type Impact, type LockoutRe
 export { chain, explainLock, reason, type LockReason } from './explain';
 export { smallestDoors } from './doors';
 export { applyFix, chooseFixes, newLockouts, type ChosenFix, type FixPlan, type RejectedFix } from './fixes';
+export { lockWaves, type LockWaves } from './lockwaves';

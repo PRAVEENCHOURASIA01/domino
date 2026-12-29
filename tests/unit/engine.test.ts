@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyFix, attack, chain, chooseFixes, explainLock, impact, lockout, smallestDoors,
+  applyFix, attack, chain, chooseFixes, explainLock, impact, lockout, lockWaves, smallestDoors,
   type Fix, type Graph, type Scenarios,
 } from '../../src/engine';
 import data from '../../src/engine/fixtures/ananya.json';
@@ -67,6 +67,16 @@ describe('explanations', () => {
     expect(explainLock(graph, run.closure, 'whatsapp')).toEqual({
       blocked: [['sim'], ['phone']], missing: ['phone', 'sim'], loop: null,
     });
+  });
+  it('tells the lost phone story in order, with the loop shutting before what hangs off it', () => {
+    const run = lockout(graph, scenarios.lockout.phone_lost!);
+    const { waves } = lockWaves(graph, run.closure);
+    expect(waves).toEqual([
+      ['digilocker', 'github', 'netbanking', 'upi', 'whatsapp', 'yahoo'],
+      ['vercel'],
+      ['bitwarden', 'gmail'],
+      ['amazon', 'instagram', 'linkedin', 'netflix', 'registrar', 'spotify'],
+    ]);
   });
   it('shows two accounts that only recover each other as locked', () => {
     const pair: Graph = {

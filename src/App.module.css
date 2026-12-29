@@ -1,0 +1,126 @@
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+}
+
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 60px;
+  padding: 6px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.sample {
+  padding: 3px 9px;
+  border: 1px solid var(--rim);
+  border-radius: 3px;
+  color: var(--bone);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--rim);
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu > summary:hover {
+  border-color: var(--bone);
+}
+
+.menu ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 230px;
+  padding: 6px;
+  border: 1px solid var(--rim);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.menu li button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu li button:hover {
+  background: var(--line);
+}
+
+.header .wide {
+  display: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin-top: 48px;
+  padding: 20px var(--gutter) 28px;
+  border-top: 1px solid var(--line);
+  color: var(--ash);
+  font-size: 0.9375rem;
+}
+
+.footer p {
+  flex: 1 1 340px;
+  max-width: 78ch;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (min-width: 620px) {
+  .header .wide {
+    display: inline-flex;
+  }
+
+  .footer .slim {
+    display: none;
+  }
+}

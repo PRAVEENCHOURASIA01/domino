@@ -1,0 +1,141 @@
+.facts {
+  display: grid;
+  gap: 4px;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.block h3 {
+  font-size: 1rem;
+}
+
+.block > p,
+.muted {
+  color: var(--ash);
+}
+
+.state {
+  padding-left: 14px;
+  border-left: 2px solid var(--rim);
+}
+
+.state[data-state='attack'] {
+  border-color: var(--ember);
+}
+
+.state[data-state='lockout'] {
+  border-color: var(--ice);
+}
+
+.ways {
+  display: grid;
+}
+
+.ways li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.ways small {
+  display: block;
+  color: var(--ash);
+  font-size: 0.875rem;
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doors li {
+  padding: 6px 12px;
+  border: 1px solid var(--rim);
+  border-radius: 4px;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.remove {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ash);
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--bone);
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary svg {
+  transition: transform var(--quick);
+}
+
+.more[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.more fieldset {
+  max-height: 340px;
+  margin: 8px 0 12px;
+  overflow: auto;
+}
+
+.proof {
+  display: grid;
+  gap: 14px;
+}
+
+.proof code {
+  font: 500 0.8125rem var(--mono);
+  color: var(--bone);
+}
+
+.proof ol {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  list-style: decimal;
+}
+
+.proof h3 {
+  margin-top: 6px;
+  font-size: 1rem;
+}

@@ -1,7 +1,7 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
-  attack, chain, chooseFixes, closure, explainLock, lockout, newLockouts, smallestDoors,
+  attack, chain, chooseFixes, closure, explainLock, lockout, lockWaves, newLockouts, smallestDoors,
   type Fix, type FixOp, type Graph, type GraphNode, type Mode, type NodeKind, type Scenarios,
 } from '../../src/engine';
 
@@ -129,6 +129,15 @@ describe('properties on random graphs, cycles included', () => {
           expect(lock.closure.waveOf.has(x)).toBe(false);
         });
       }
+    }), runs);
+  });
+
+  it('the order a lockout is told in covers exactly the locked accounts', () => {
+    fc.assert(fc.property(graphs, starts, (g, s) => {
+      const lock = lockout(g, s);
+      const order = lockWaves(g, lock.closure);
+      expect(order.waves.flat().sort()).toEqual(lock.accounts);
+      for (const wave of order.waves) expect(wave.length).toBeGreaterThan(0);
     }), runs);
   });
 });
