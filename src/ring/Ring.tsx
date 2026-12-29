@@ -87,10 +87,12 @@ export function Ring({ map, graph, outcome, step, runId = 0, improved, compact, 
               },
             }
           : { role: 'img' };
+        const reach = item.type === 'thing' ? ring.dot : Math.max(24, ring.tile.w);
         const empty = item.id === 'paper' && item.members.length === 0;
         return (
-          <g key={item.id} data-node={item.id} className={`${css.item} ${css[item.type]} ${state} ${selected === item.id ? css.selected : ''} ${empty ? css.empty : ''}`} aria-label={name} {...props}>
-            {clickable && <rect className={css.hit} x={item.x - Math.max(24, ring.tile.w)} y={item.y - 26} width={2 * Math.max(24, ring.tile.w)} height={52} rx="6" />}
+          <g key={item.id} data-item={item.id} className={`${css.item} ${css[item.type]} ${clickable ? css.live : ''} ${state} ${selected === item.id ? css.selected : ''} ${empty ? css.empty : ''}`}>
+            {/* The drawing is hidden from screen readers. The button (or image) below it carries the full name. */}
+            <g aria-hidden="true">
             {item.type === 'thing' ? (
               <g transform={`translate(${item.x} ${item.y})`} className={css.dot}>
                 <circle r={ring.dot} />
@@ -116,6 +118,10 @@ export function Ring({ map, graph, outcome, step, runId = 0, improved, compact, 
                 ))}
               </text>
             )}
+            </g>
+            <g data-node={item.id} className={css.target} aria-label={name} {...props}>
+              <rect className={css.hit} x={item.x - reach} y={item.y - Math.min(reach, 26)} width={2 * reach} height={2 * Math.min(reach, 26)} rx="6" />
+            </g>
           </g>
         );
       })}

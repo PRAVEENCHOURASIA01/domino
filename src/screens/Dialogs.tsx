@@ -6,6 +6,7 @@ import { openMap, sealMap } from '../state/crypto';
 import { download } from '../state/download';
 import { Button } from '../ui/Button';
 import { Dialog } from '../ui/Dialog';
+import { Field } from '../ui/Field';
 import form from '../ui/Form.module.css';
 import { AccountCard, Select } from './AccountCard';
 import css from './Panels.module.css';
@@ -48,10 +49,7 @@ export function AddDialog({ map, onSave, onClose }: MapProps) {
         </select>
       </label>
       {chosen && (
-        <label className={form.field}>
-          <span className={form.label}>{other ? 'Name' : 'Nickname (optional)'}</span>
-          <input className={form.input} value={name} maxLength={60} autoComplete="off" onChange={(e) => setName(e.target.value)} />
-        </label>
+        <Field label={other ? 'Name' : 'Nickname (optional)'} value={name} maxLength={60} autoComplete="off" onChange={(e) => setName(e.target.value)} />
       )}
       {other && <Select label="Kind" value={category} options={CATEGORIES.map((c) => ({ id: c, label: CATEGORY_NAMES[c] }))} onChange={(c) => setCategory(c as Category)} />}
       {chosen && <AccountCard key={picked} draft={draft} around={around} choice={current} onChange={setChoice} />}
@@ -92,11 +90,7 @@ export function ItemsDialog({ map, onSave, onClose, onAccount }: MapProps & { on
           )}
         </ul>
         <Select label="Add a new item" value={kind} options={[{ id: 'sim', label: 'SIM card or phone number' }, { id: 'thing', label: 'Something else you hold, such as a security key' }]} onChange={(k) => setKind(k as 'sim' | 'thing')} />
-        <label className={form.field}>
-          <span className={form.label}>Its nickname</span>
-          <input className={form.input} value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} />
-          <span className={form.hint}>A nickname only. Don't type the number itself.</span>
-        </label>
+        <Field label="Its nickname" hint="A nickname only. Don't type the number itself." value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} />
         <div><Button disabled={!label.trim()} onClick={() => { onSave(addThing(map, kind, label.trim())); setLabel(''); }}>Add item</Button></div>
       </section>
       <section className={css.block}>
@@ -143,16 +137,8 @@ export function SaveDialog({ map, onClose }: { map: DominoMap; onClose: () => vo
       ) : (
         <form className={css.block} onSubmit={(e) => { e.preventDefault(); if (ready) void save(); }}>
           <p>The file is locked with a passphrase. Make up a new one, not the password of any account. If you forget it, nobody can open the file.</p>
-          <label className={form.field}>
-            <span className={form.label}>Passphrase</span>
-            <input className={form.input} type="password" autoComplete="off" value={phrase} onChange={(e) => setPhrase(e.target.value)} />
-            <span className={form.hint}>At least {MIN_LENGTH} characters. Four or five random words work well.</span>
-          </label>
-          <label className={form.field}>
-            <span className={form.label}>The same passphrase again</span>
-            <input className={form.input} type="password" autoComplete="off" value={again} onChange={(e) => setAgain(e.target.value)} />
-            {again !== '' && phrase !== again && <span className={form.hint}>These two don't match yet.</span>}
-          </label>
+          <Field label="Passphrase" hint={`At least ${MIN_LENGTH} characters. Four or five random words work well.`} type="password" autoComplete="off" value={phrase} onChange={(e) => setPhrase(e.target.value)} />
+          <Field label="The same passphrase again" hint={again !== '' && phrase !== again ? "These two don't match yet." : undefined} type="password" autoComplete="off" value={again} onChange={(e) => setAgain(e.target.value)} />
           {state === 'failed' && <p role="alert" className={form.error}>The copy could not be made. Reload the page and try again.</p>}
           <div className={form.row}>
             <Button type="submit" look="primary" disabled={!ready || state === 'busy'}>{state === 'busy' ? 'Locking the file…' : 'Save the file'}</Button>
@@ -191,10 +177,7 @@ export function OpenDialog({ onOpen, onClose }: { onOpen: (map: DominoMap) => vo
           <span>{file?.name}</span>
           <input ref={input} type="file" accept=".domino,application/json" hidden aria-label="Saved copy" onChange={(e) => { setFile(e.target.files?.[0]); setProblem(undefined); }} />
         </div>
-        <label className={form.field}>
-          <span className={form.label}>Passphrase</span>
-          <input className={form.input} type="password" autoComplete="off" value={phrase} onChange={(e) => setPhrase(e.target.value)} />
-        </label>
+        <Field label="Passphrase" type="password" autoComplete="off" value={phrase} onChange={(e) => setPhrase(e.target.value)} />
         {problem && <p role="alert" className={form.error}>{problem}</p>}
         <div className={form.row}>
           <Button type="submit" look="primary" disabled={!file || !phrase || busy}>{busy ? 'Opening…' : 'Open it'}</Button>

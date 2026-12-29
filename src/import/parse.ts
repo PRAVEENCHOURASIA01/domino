@@ -36,7 +36,8 @@ export async function parseExport(file: Blob, chosen?: { site: number; username:
     }
     const cell = cells[columns.username]?.trim() || (columns.email === undefined ? '' : (cells[columns.email]?.trim() ?? ''));
     const username = cell.slice(0, MAX_TEXT);
-    rows.set(`${site.service ?? site.site}\n${username.toLowerCase()}`, { ...site, username });
+    const key = `${site.service ?? site.site}\n${username.toLowerCase()}`;
+    if (!rows.has(key)) rows.set(key, { ...site, username });
   };
 
   const reader = new CsvReader((cells) => {

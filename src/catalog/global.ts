@@ -222,7 +222,7 @@ export const globalServices: Service[] = [
     sources: [extract('https://support.reddithelp.com/hc/en-us/articles/205240005-How-do-I-log-in-to-Reddit-if-I-forgot-my-password')],
   },
   {
-    ...base, id: 'amazon', name: 'Amazon', domains: ['amazon.com', 'amazon.in', 'amazon.co.uk', 'amazon.de', 'amazon.ca', 'amazon.com.au'],
+    ...base, id: 'amazon', name: 'Amazon', domains: ['amazon.com', 'amazon.in', 'amazon.co.in', 'amazon.co.uk', 'amazon.co.jp', 'amazon.fr', 'amazon.it', 'amazon.es', 'amazon.de', 'amazon.ca', 'amazon.com.au'],
     category: 'shopping', defaultImportance: 3,
     paths: [PASSWORD, sure('A code sent to your email', 'email'), TEXT_RESET, SIGNED_IN],
     possibleFixes: [dropSim],

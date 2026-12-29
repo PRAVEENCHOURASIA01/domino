@@ -45,11 +45,11 @@
 
 /* --- items --- */
 
-.item {
+.target {
   outline: none;
 }
 
-.account[role='button'] {
+.live .target {
   cursor: pointer;
 }
 
@@ -58,7 +58,7 @@
   stroke: none;
 }
 
-.item:focus-visible .hit {
+.target:focus-visible .hit {
   stroke: var(--bone);
   stroke-width: 2;
 }
@@ -85,7 +85,7 @@
   stroke-width: 1;
 }
 
-.account:hover .face {
+.live:hover .face {
   stroke: var(--bone);
 }
 
@@ -103,7 +103,7 @@
   stroke-linejoin: round;
 }
 
-.account:hover .label {
+.live:hover .label {
   fill: var(--bone);
 }
 

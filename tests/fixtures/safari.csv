@@ -1,0 +1,2 @@
+Title,URL,Username,Password,Notes,OTPAuth
+github.com (asha),https://github.com/,asha,CANARY_9f3a,CANARY_9f3a,otpauth://totp/x?secret=CANARY_9f3a

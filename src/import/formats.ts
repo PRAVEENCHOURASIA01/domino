@@ -62,10 +62,12 @@ export interface ColumnLabel {
  * is only repeated back when it is a word we already know. Everything else is just "Column 3".
  */
 export function columnLabels(headers: string[]): ColumnLabel[] {
+  // Addresses in the first line mean there is no header row, so its words say nothing about columns.
+  const isData = headers.some((h) => /:\/\/|@|\w\.\w/.test(h));
   return headers.map((header, index) => {
     const name = clean(header);
-    if (HEADER_WORDS.has(name)) return { index, label: header.trim(), allowed: true };
-    const secret = name.length <= 24 && /^[a-z0-9_]+$/.test(name) && SECRET_WORDS.test(name);
+    if (!isData && HEADER_WORDS.has(name)) return { index, label: header.trim(), allowed: true };
+    const secret = !isData && name.length <= 24 && /^[a-z0-9_]+$/.test(name) && SECRET_WORDS.test(name);
     return { index, label: secret ? `Column ${index + 1} (looks private)` : `Column ${index + 1}`, allowed: !secret };
   });
 }

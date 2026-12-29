@@ -1,0 +1,10 @@
+name,url,username,password,note
+Google,https://accounts.google.com/signin,asha@gmail.com,CANARY_9f3a,CANARY_9f3a
+Amazon,https://www.amazon.co.in/ap/signin,asha@gmail.com,"CANARY_9f3a,with comma","line one CANARY_9f3a
+line two CANARY_9f3a"
+Netflix,android://abc123==@com.netflix.mediaclient/,asha@gmail.com,"quote "" CANARY_9f3a",
+Router,http://192.168.1.1/,admin,CANARY_9f3a,
+Local,http://localhost:3000/,dev,CANARY_9f3a,
+,,,,
+Amazon again,https://amazon.co.in/,ASHA@gmail.com,CANARY_9f3a,
+Shop,https://shop.example.co.uk/login,asha,CANARY_9f3a,

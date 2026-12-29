@@ -9,7 +9,7 @@ const accounts: Record<string, { category: Category; service?: string }> = {
   yahoo: { category: 'email', service: 'yahoo' },
   bitwarden: { category: 'manager', service: 'bitwarden' },
   upi: { category: 'money' },
-  netbanking: { category: 'money', service: 'indianbank' },
+  netbanking: { category: 'money' },
   digilocker: { category: 'government', service: 'digilocker' },
   whatsapp: { category: 'messages', service: 'whatsapp' },
   instagram: { category: 'social', service: 'instagram' },
