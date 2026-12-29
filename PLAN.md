@@ -3,7 +3,7 @@
 A box is ticked only after its check passes. On "continue", read CLAUDE.md and this file and carry on from the first empty box.
 
 - [x] **0. Setup:** tool check, CLAUDE.md, PLAN.md, project skeleton, .gitignore.
-- [ ] **1. Engine:** every exact number and property test passes. No UI before this.
+- [x] **1. Engine:** every exact number and property test passes. No UI before this.
 - [ ] **2. Catalog:** official sources read and recorded, catalog tests pass.
 - [ ] **3. Main screen with sample data:** scenarios, ring diagram, animation, list.
 - [ ] **4. Fixes and account details:** top three, rejected fixes, try and undo.

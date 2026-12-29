@@ -1,0 +1,41 @@
+{
+  "baselineLocked": [],
+  "before": {
+   "attack": {
+    "sim_stolen": {"count": 9, "points": 26, "waves": [["amazon", "instagram", "netflix", "whatsapp", "yahoo"], ["gmail", "spotify"], ["linkedin", "registrar"]]},
+    "phone_taken_unlocked": {"count": 9, "points": 26, "waves": [["amazon", "gmail", "instagram", "linkedin", "netflix", "spotify", "whatsapp", "yahoo"], ["registrar"]]},
+    "gmail_hacked": {"count": 5, "points": 14, "waves": [["amazon", "instagram", "linkedin", "netflix", "registrar"]]},
+    "yahoo_hacked": {"count": 1, "points": 1, "waves": [["spotify"]]}
+   },
+   "lockout": {
+    "sim_lost": {"count": 4, "points": 16, "accounts": ["digilocker", "netbanking", "upi", "yahoo"]},
+    "phone_lost": {"count": 15, "points": 54, "accounts": ["amazon", "bitwarden", "digilocker", "github", "gmail", "instagram", "linkedin", "netbanking", "netflix", "registrar", "spotify", "upi", "vercel", "whatsapp", "yahoo"]},
+    "phone_lost_new_sim": {"count": 2, "points": 9, "accounts": ["github", "vercel"]}
+   },
+   "impact": {"attack": 67, "lockout": 79}
+  },
+  "topFixes": ["gmail_codes_paper", "github_codes", "gmail_drop_yahoo"],
+  "topFixGains": [25, 18, 12],
+  "rejectedFixes": {"yahoo_drop_sim": ["yahoo"], "registrar_2fa": ["registrar"]},
+  "after": {
+   "attack": {
+    "sim_stolen": {"count": 6, "points": 14, "waves": [["amazon", "instagram", "netflix", "whatsapp", "yahoo"], ["spotify"]]},
+    "phone_taken_unlocked": {"count": 9, "points": 26, "waves": [["amazon", "gmail", "instagram", "linkedin", "netflix", "spotify", "whatsapp", "yahoo"], ["registrar"]]},
+    "gmail_hacked": {"count": 5, "points": 14, "waves": [["amazon", "instagram", "linkedin", "netflix", "registrar"]]},
+    "yahoo_hacked": {"count": 1, "points": 1, "waves": [["spotify"]]}
+   },
+   "lockout": {
+    "sim_lost": {"count": 4, "points": 16, "accounts": ["digilocker", "netbanking", "upi", "yahoo"]},
+    "phone_lost": {"count": 5, "points": 20, "accounts": ["digilocker", "netbanking", "upi", "whatsapp", "yahoo"]},
+    "phone_lost_new_sim": {"count": 0, "points": 0, "accounts": []}
+   },
+   "impact": {"attack": 55, "lockout": 36}
+  },
+  "smallestDoors": {
+    "gmail": [["sim"], ["phone"]],
+    "bitwarden": [["sim", "know:master"], ["phone", "know:master"]],
+    "github": [["sim", "authenticator", "know:master"], ["phone", "authenticator", "know:master"]],
+    "netbanking": [["sim", "bank_card"], ["sim", "know:master"]],
+    "upi": [["sim", "bank_card"], ["sim", "phone", "know:upi_pin"]]
+  }
+}
