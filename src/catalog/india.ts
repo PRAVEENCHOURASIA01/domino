@@ -62,13 +62,12 @@ export const indiaServices: Service[] = [
     ...base, id: 'incometax', name: 'Income Tax e-Filing', domains: ['incometax.gov.in'], category: 'government', defaultImportance: 4,
     paths: [
       sure('Your password', 'password'),
-      sure('A reset code sent to your registered number', 'sim'),
-      sure('A reset with Aadhaar OTP', 'aadhaar', 'sim'),
+      sure('Your PAN plus a reset code sent to your registered number', 'pan', 'sim'),
+      sure('Your PAN plus a reset with Aadhaar OTP', 'pan', 'aadhaar', 'sim'),
       optional(sure('Your net banking login', 'indianbank')),
     ],
     possibleFixes: [],
     sources: [page('https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/reset-your-password')],
-    note: 'The site also asks for your PAN.',
   },
   {
     ...base, id: 'irctc', name: 'IRCTC', domains: ['irctc.co.in'], category: 'shopping', defaultImportance: 2,
@@ -85,12 +84,12 @@ export const indiaServices: Service[] = [
     paths: [
       sure('Your password plus the code in the Kite app', 'password', 'phone'),
       optional(sure('Your password plus an authenticator code', 'password', 'authenticator')),
-      sure('A reset through your registered email', 'email'),
-      sure('A reset code sent to your registered number', 'sim'),
+      sure('Your PAN plus a reset through your registered email', 'pan', 'email'),
+      sure('Your PAN plus a reset code sent to your registered number', 'pan', 'sim'),
     ],
     possibleFixes: [],
     sources: [page('https://support.zerodha.com/category/trading-and-markets/general-kite/login-credentials-of-trading-platforms/articles/i-forgot-my-kite-password-how-do-i-reset-it')],
-    note: 'A reset also asks for your user ID and PAN.',
+    note: 'A reset also asks for your user ID.',
   },
   {
     ...base, id: 'groww', name: 'Groww', domains: ['groww.in'], category: 'money', defaultImportance: 5,

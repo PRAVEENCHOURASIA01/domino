@@ -57,7 +57,7 @@ const iconFor = (id: string): Icon => {
   if (id === 'phone') return 'phone';
   if (id === 'authenticator') return 'authenticator';
   if (id === 'bank_card') return 'card';
-  return id === 'aadhaar' ? 'id' : 'thing';
+  return id === 'aadhaar' || id === 'pan' ? 'id' : 'thing';
 };
 
 const SHORT: Record<string, string> = { phone: 'Phone', authenticator: 'Authenticator', bank_card: 'Card', aadhaar: 'Aadhaar', secret_key: 'Secret Key' };

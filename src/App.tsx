@@ -52,9 +52,15 @@ export function App() {
         menu.current.querySelector('summary')?.focus();
       }
     };
+    // A file dropped beside the drop zone would otherwise open in the tab, passwords and all.
+    const keepOut = (event: DragEvent) => event.preventDefault();
+    addEventListener('dragover', keepOut);
+    addEventListener('drop', keepOut);
     addEventListener('click', close);
     addEventListener('keydown', escape);
     return () => {
+      removeEventListener('dragover', keepOut);
+      removeEventListener('drop', keepOut);
       removeEventListener('click', close);
       removeEventListener('keydown', escape);
     };
@@ -97,7 +103,7 @@ export function App() {
       setMode(changes[0].scenario.mode);
     }
     const target = matchMedia('(min-width: 720px)').matches ? '[data-board]' : '[data-testid=count]';
-    requestAnimationFrame(() => document.querySelector(target)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    requestAnimationFrame(() => document.querySelector(target)?.scrollIntoView({ block: 'start' }));
   };
 
   return (

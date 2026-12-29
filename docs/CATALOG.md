@@ -570,14 +570,12 @@ Status: **verified** · Checked: 2026-12-30
 | Way in | Needs | Status | Counts as |
 |---|---|---|---|
 | Your password | password | verified | `sure` |
-| A reset code sent to your registered number | sim | verified | `sure` |
-| A reset with Aadhaar OTP | aadhaar + sim | verified | `sure` |
+| Your PAN plus a reset code sent to your registered number | pan + sim | verified | `sure` |
+| Your PAN plus a reset with Aadhaar OTP | pan + aadhaar + sim | verified | `sure` |
 | Your net banking login *(optional)* | indianbank | verified | `sure` |
 
 Sources:
 - <https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/reset-your-password> (page)
-
-Note: The site also asks for your PAN.
 
 ### IRCTC
 
@@ -600,13 +598,13 @@ Status: **verified** · Checked: 2026-12-30
 |---|---|---|---|
 | Your password plus the code in the Kite app | password + phone | verified | `sure` |
 | Your password plus an authenticator code *(optional)* | password + authenticator | verified | `sure` |
-| A reset through your registered email | email | verified | `sure` |
-| A reset code sent to your registered number | sim | verified | `sure` |
+| Your PAN plus a reset through your registered email | pan + email | verified | `sure` |
+| Your PAN plus a reset code sent to your registered number | pan + sim | verified | `sure` |
 
 Sources:
 - <https://support.zerodha.com/category/trading-and-markets/general-kite/login-credentials-of-trading-platforms/articles/i-forgot-my-kite-password-how-do-i-reset-it> (page)
 
-Note: A reset also asks for your user ID and PAN.
+Note: A reset also asks for your user ID.
 
 ### Groww
 

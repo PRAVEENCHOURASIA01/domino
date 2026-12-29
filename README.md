@@ -2,7 +2,7 @@
 
 See which of your own accounts could fall together, which ones you could lose for good, and the three fixes that help most.
 
-**Live site: LIVE_URL**
+**Live site: [domino-six-phi.vercel.app](https://domino-six-phi.vercel.app)**
 
 ![Domino showing that a stolen SIM could take 9 of 15 sample accounts in three waves](docs/sim-stolen.png)
 
@@ -25,7 +25,7 @@ It works for anyone, with extra support for India: SIM-linked logins, UPI, DigiL
 
 You don't have to trust that:
 
-- **Look at the header.** `curl -I LIVE_URL` shows `connect-src 'none'`, which makes the browser itself refuse any request the page's code tries to make.
+- **Look at the header.** `curl -I https://domino-six-phi.vercel.app` shows `connect-src 'none'`, which makes the browser itself refuse any request the page's code tries to make.
 - **Watch the Network tab.** After loading, it stays empty while you use the app.
 - **Turn off Wi-Fi** once the page has loaded. Everything still works.
 - **Read the test** that plants a marker in every private column and then looks for it in worker messages, the page, app state, storage, the console and downloads: [`tests/e2e/data.spec.ts`](tests/e2e/data.spec.ts).

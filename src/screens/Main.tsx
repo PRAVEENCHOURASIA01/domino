@@ -42,7 +42,8 @@ export function Main(props: MainProps) {
     () => new Set(before && outcome ? Object.keys(before.waveOf).filter((id) => outcome.waveOf[id] === undefined) : []),
     [before, outcome],
   );
-  const play = usePlayback(scenario && `${scenario.id}|${fixesOn.join()}`, outcome?.waves.length ?? 0);
+  // The waves are part of the key, so editing the map plays the new result from the start.
+  const play = usePlayback(scenario && outcome && JSON.stringify([scenario.id, fixesOn, outcome.waves]), outcome?.waves.length ?? 0);
   const [stage, narrow] = useNarrow(560);
   const total = graph.nodes.filter((n) => n.kind === 'account').length;
   const reached = outcome ? outcome.waves.slice(0, play.step).flat().length : 0;
@@ -205,7 +206,7 @@ function Legend({ map, graph }: { map: DominoMap; graph: Graph }) {
     has.has('phone') && (['phone', 'Phone'] as const),
     has.has('authenticator') && (['authenticator', 'Authenticator'] as const),
     has.has('bank_card') && (['card', 'Card'] as const),
-    has.has('aadhaar') && (['id', 'Aadhaar'] as const),
+    (has.has('aadhaar') || has.has('pan')) && (['id', [has.has('aadhaar') && 'Aadhaar', has.has('pan') && 'PAN'].filter(Boolean).join(', ')] as const),
     kinds.has('known') && (['memory', 'Memory'] as const),
     (['paper', 'Paper'] as const),
   ].filter((x) => x !== false);

@@ -28,7 +28,7 @@ describe('catalog rules', () => {
     it('refers only to things that exist', () => {
       expect(s.paths.length).toBeGreaterThan(0);
       const ids = new Set(catalog.map((x) => x.id));
-      const things = new Set<string>(['password', 'sim', 'phone', 'email', 'authenticator', 'codes', 'pin', 'bank_card', 'aadhaar', 'secret_key']);
+      const things = new Set<string>(['password', 'sim', 'phone', 'email', 'authenticator', 'codes', 'pin', 'bank_card', 'aadhaar', 'pan', 'secret_key']);
       const used = [
         ...s.paths.flatMap((p) => p.needs),
         ...s.possibleFixes.flatMap((f) => f.ops.flatMap((op) => (op.op === 'hold' ? [op.slot] : op.needs))),
@@ -52,6 +52,14 @@ describe('catalog rules', () => {
     const upi = catalog.filter((s) => ['gpay', 'phonepe', 'paytm', 'bhim', 'indianbank'].includes(s.id));
     expect(upi).toHaveLength(5);
     for (const s of upi) for (const p of s.paths) expect(p.needs.filter((n) => n !== 'sim').length).toBeGreaterThan(0);
+  });
+
+  it('never opens an account with a SIM alone when the official page also asks for a PAN', () => {
+    for (const id of ['zerodha', 'incometax']) {
+      const resets = catalog.find((s) => s.id === id)!.paths.filter((p) => p.needs.includes('sim'));
+      expect(resets.length).toBeGreaterThan(0);
+      for (const p of resets) expect(p.needs).toContain('pan');
+    }
   });
 
   it('gives every piece of advice an official source', () => {

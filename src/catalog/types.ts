@@ -4,7 +4,7 @@
  * services in this catalog, for "sign in with GitHub" and similar.
  */
 export const SLOTS = [
-  'password', 'sim', 'phone', 'email', 'authenticator', 'codes', 'pin', 'bank_card', 'aadhaar', 'secret_key',
+  'password', 'sim', 'phone', 'email', 'authenticator', 'codes', 'pin', 'bank_card', 'aadhaar', 'pan', 'secret_key',
   'google', 'github', 'indianbank',
 ] as const;
 export type Slot = (typeof SLOTS)[number];

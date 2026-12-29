@@ -10,5 +10,5 @@ A box is ticked only after its check passes. On "continue", read CLAUDE.md and t
 - [x] **5. Getting data in:** CSV worker, setup questions, add by hand, save, open and clear.
 - [x] **6. Quality:** unit, privacy, browser (3 engines), axe, screenshots at 360/768/1440, CI workflow.
 - [x] **7. Docs:** README, HOW_IT_WORKS, CATALOG, LEARN, SECURITY, LICENSE.
-- [ ] **8. Publish:** public repo, Vercel production, live checks, CI green.
+- [x] **8. Publish:** public repo, Vercel production, live checks, CI green.
 - [ ] **9. Final review:** reread the brief line by line and fix what is missing or weak.

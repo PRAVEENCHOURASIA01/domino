@@ -232,6 +232,9 @@ export function addAccount(map: DominoMap, draft: Draft, choice: Choice, confirm
       case 'aadhaar':
         extra.set('aadhaar', node('aadhaar', 'thing', 'Aadhaar number', true));
         return 'aadhaar';
+      case 'pan':
+        extra.set('pan', node('pan', 'thing', 'PAN', true));
+        return 'pan';
       case 'secret_key':
         extra.set('secret_key', node('secret_key', 'thing', '1Password Secret Key', true));
         return 'secret_key';

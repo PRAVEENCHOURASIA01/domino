@@ -118,10 +118,6 @@
   stroke: var(--ash);
 }
 
-.empty {
-  opacity: 0.45;
-}
-
 .empty circle {
   stroke-dasharray: 3 3;
 }

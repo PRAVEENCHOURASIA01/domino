@@ -63,6 +63,13 @@ test('dropping a file on the start screen works', async ({ app }) => {
   await expect(app.getByText('4 logins from Chrome or Edge')).toBeVisible();
 });
 
+test('a file dropped anywhere else is never opened in the tab', async ({ app }) => {
+  await app.getByRole('button', { name: 'Add by hand' }).click();
+  const stopped = await app.locator('footer').evaluate((e) =>
+    ['dragover', 'drop'].map((type) => !e.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true }))));
+  expect(stopped).toEqual([true, true]);
+});
+
 test('nothing private from the file survives anywhere', async ({ page, browserName }) => {
   const logs: string[] = [];
   page.on('console', (m) => logs.push(m.text()));
@@ -181,6 +188,8 @@ test('accounts and items can be added, edited and deleted by hand', async ({ app
   await app.getByRole('button', { name: 'Skip the questions' }).click();
   await pick(app, 'SIM stolen');
   await expect(app.getByText('Nothing on this map falls')).toBeVisible();
+  // Let the first result finish playing. An edit after that must still update the count.
+  await app.waitForTimeout(700);
 
   await fromMenu(app, 'Add an account');
   await app.getByLabel('Service').selectOption('whatsapp');
