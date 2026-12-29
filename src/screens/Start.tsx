@@ -34,7 +34,7 @@ export function Start({ onSample, onFile, onHand, onOpen, onProof }: Props) {
     >
       <div>
         <h1>One lost SIM can tip over the rest</h1>
-        <p className={css.lead}>Domino shows which of your accounts could fall if someone gets your SIM, phone or email, what you would lose if they went missing, and the three fixes that help most.</p>
+        <p className={css.lead}>Domino shows which of your accounts could fall if someone gets your SIM, phone or email, what you could lose if they went missing, and the three fixes that help most.</p>
         <div className={css.actions}>
           <Button look="primary" onClick={onSample}>Try with sample data</Button>
           <Button onClick={() => input.current?.click()}>Use my saved passwords file</Button>

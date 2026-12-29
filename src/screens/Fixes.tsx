@@ -88,7 +88,7 @@ function Rejected({ map, rejected }: { map: DominoMap; rejected: RejectedCard[] 
     <section className={css.rejected} aria-labelledby="rejected">
       <div>
         <h2 id="rejected">Fixes we rejected</h2>
-        <p>These sound sensible, and would make an attack harder. But on this map they would also lock you out, so Domino won't suggest them.</p>
+        <p>These sound sensible, and could make an attack harder. But on this map they could also lock you out, so Domino won't suggest them.</p>
       </div>
       <ul>
         {shown.map(({ fix, wouldLock, when }) => (

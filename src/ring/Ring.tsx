@@ -88,6 +88,9 @@ export function Ring({ map, graph, outcome, step, runId = 0, improved, compact, 
             }
           : { role: 'img' };
         const reach = item.type === 'thing' ? ring.dot : Math.max(24, ring.tile.w);
+        const above = Math.min(reach, 26);
+        // Take in a level label too, so the focus frame never cuts through the name.
+        const below = item.type === 'thing' || item.labelTurn !== 0 || item.anchor !== 'middle' ? above : item.labelY - item.y + ring.font * (1.1 * item.lines.length - 0.6);
         const empty = item.id === 'paper' && item.members.length === 0;
         return (
           <g key={item.id} data-item={item.id} className={`${css.item} ${css[item.type]} ${clickable ? css.live : ''} ${state} ${selected === item.id ? css.selected : ''} ${empty ? css.empty : ''}`}>
@@ -120,7 +123,7 @@ export function Ring({ map, graph, outcome, step, runId = 0, improved, compact, 
             )}
             </g>
             <g data-node={item.id} className={css.target} aria-label={name} {...props}>
-              <rect className={css.hit} x={item.x - reach} y={item.y - Math.min(reach, 26)} width={2 * reach} height={2 * Math.min(reach, 26)} rx="6" />
+              <rect className={css.hit} x={item.x - reach} y={item.y - above} width={2 * reach} height={above + below} rx="6" />
             </g>
           </g>
         );

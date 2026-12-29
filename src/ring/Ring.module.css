@@ -45,7 +45,8 @@
 
 /* --- items --- */
 
-.target {
+.target:focus,
+.target:focus-visible {
   outline: none;
 }
 

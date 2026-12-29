@@ -18,7 +18,9 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "size": "node scripts/size.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run size && npm run e2e"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run size && npm run e2e",
+    "docs:catalog": "vitest run tests/unit/docs.test.ts -u",
+    "docs:screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
