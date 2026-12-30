@@ -13,7 +13,7 @@ See which of your own accounts could fall together, which ones you could lose fo
 
 Then it suggests three fixes and proves each one by running the simulation again. It also shows the sensible-sounding fixes it **rejected**, because they could lock you out.
 
-Click **Try with sample data** and pick "SIM stolen". Ananya is invented, but her problem is a common kind: 9 of her 15 accounts go down in three waves, because one forgotten Yahoo address can reset Gmail. Then pick "Phone lost". All 15 lock, because her Gmail backup codes are saved in Bitwarden, and Bitwarden needs Gmail.
+Click **Try with sample data** and pick "SIM stolen". Ananya is invented, but her problem is a common kind: 9 of her 15 accounts could fall in three waves. Five open with the SIM alone, including a forgotten Yahoo address. That address resets Spotify and is still Gmail's recovery email, and Gmail leads to LinkedIn and her domain registrar. Then pick "Phone lost". All 15 lock, because her Gmail backup codes are saved in Bitwarden, and Bitwarden needs Gmail.
 
 It works for anyone, with extra support for India: SIM-linked logins, UPI, DigiLocker and net banking.
 
@@ -25,7 +25,7 @@ It works for anyone, with extra support for India: SIM-linked logins, UPI, DigiL
 
 You don't have to trust that:
 
-- **Look at the header.** `curl -I https://domino-six-phi.vercel.app` shows `connect-src 'none'`, which makes the browser itself refuse any request the page's code tries to make.
+- **Look at the header.** `curl -I https://domino-six-phi.vercel.app` shows `connect-src 'none'`, which makes the browser block `fetch`, XHR, WebSocket and beacon requests from the page's code. It doesn't cover every way a page could send data, such as opening another address, so the code is there to read too.
 - **Watch the Network tab.** After loading, it stays empty while you use the app.
 - **Turn off Wi-Fi** once the page has loaded. Everything still works.
 - **Read the test** that plants a marker in every private column and then looks for it in worker messages, the page, app state, storage, the console and downloads: [`tests/e2e/data.spec.ts`](tests/e2e/data.spec.ts).
@@ -80,6 +80,14 @@ The CSV reader, ring layout and animation are written here. The rest is for deve
 - Some catalog entries are only "typical", because the official page couldn't be read or didn't say. [The catalog page](docs/CATALOG.md) lists every source.
 - The three fixes are picked one at a time, which isn't guaranteed to be the best possible three.
 - "Phone lost" assumes your SIM and authenticator app are on that phone.
+
+## How it was built
+
+Claude, an AI model, wrote the code, tests and docs in Claude Code, working from the author's written brief. The brief set the rules, the sample data and the exact results the engine had to match.
+
+## Earlier research
+
+Modelling accounts as a graph to find both security holes and lockout risks isn't a new idea. See [User Account Access Graphs](https://researchportal.hw.ac.uk/en/publications/user-account-access-graphs/) by Hammann, Radomirović, Sasse and Basin (ACM CCS 2019). Domino is a separate project and doesn't implement that paper's method.
 
 ## Add a service
 

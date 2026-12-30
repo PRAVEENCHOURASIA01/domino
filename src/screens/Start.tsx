@@ -45,7 +45,7 @@ export function Start({ onSample, onFile, onHand, onOpen, onProof }: Props) {
           <Button look="quiet" onClick={onOpen}>Open a saved copy</Button>
         </div>
         <p className={css.privacy}>
-          Everything stays on this device. There is no account and no tracking, and the page can't send anything out. <button type="button" onClick={onProof}>Check it yourself</button>
+          Everything stays on this device. There is no account, no tracking and no server collecting your data. <button type="button" onClick={onProof}>Check it yourself</button>
         </p>
       </div>
       <figure className={css.figure} ref={ref}>

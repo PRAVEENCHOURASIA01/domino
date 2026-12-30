@@ -201,9 +201,9 @@ export function ProofDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="Check it yourself" onClose={onClose}>
       <div className={css.proof}>
-        <p>Don't take our word for it. Your browser enforces this, and you can watch it happen.</p>
-        <h3>The browser blocks the page from sending anything</h3>
-        <p>Domino is served with the rule <code>connect-src 'none'</code>. With it, the browser refuses every request this page's code tries to make, even if the code had a mistake in it.</p>
+        <p>Don't take our word for it. Here are some ways to check.</p>
+        <h3>The browser blocks background requests</h3>
+        <p>Domino is served with the rule <code>connect-src 'none'</code>. With it, the browser blocks the usual ways a page's code sends data in the background. It doesn't cover everything, such as opening another web address, so the source code is public too.</p>
         <h3>See it in the Network tab</h3>
         <ol>
           <li>Press F12, or right-click the page and choose Inspect.</li>
