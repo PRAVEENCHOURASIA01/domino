@@ -82,6 +82,69 @@
   letter-spacing: -0.04em;
 }
 
+.film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.film strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-decoration: underline;
+  text-decoration-color: var(--rim);
+  text-underline-offset: 4px;
+}
+
+.film:hover strong {
+  text-decoration-color: currentColor;
+}
+
+.film span > span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ash);
+}
+
+.poster {
+  position: relative;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rim);
+  border-radius: 6px;
+}
+
+.poster svg {
+  position: absolute;
+  inset: 0;
+  width: 64px;
+  margin: auto;
+}
+
+.poster circle {
+  fill: var(--bone);
+}
+
+.poster path {
+  fill: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .film {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 480px) {
   .actions button {
     width: 100%;
@@ -92,6 +155,10 @@
   .start {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 48px;
+  }
+
+  .film {
+    grid-column: 1 / -1;
   }
 
   .figure {

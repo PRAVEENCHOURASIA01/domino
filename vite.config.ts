@@ -26,7 +26,7 @@ const vercelHeaders = (): Plugin => ({
 export default defineConfig({
   plugins: [react(), vercelHeaders()],
   // The preload polyfill uses fetch, which the policy blocks. Every supported browser preloads modules itself.
-  build: { target: 'es2023', modulePreload: { polyfill: false }, assetsInlineLimit: 0 },
+  build: { target: 'es2023', modulePreload: { polyfill: false }, assetsInlineLimit: 0, rolldownOptions: { input: ['index.html', 'film.html'] } },
   worker: { format: 'es' },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

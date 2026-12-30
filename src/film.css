@@ -1,0 +1,75 @@
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
+
+main {
+  width: min(1180px, 100%, calc((100dvh - 230px) * 1.78 + 2 * var(--gutter)));
+  min-width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 12px var(--gutter) 48px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+h1 {
+  margin: 4px 0 18px;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.about {
+  margin-top: 16px;
+  color: var(--ash);
+}
+
+.try {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.try:hover {
+  text-decoration: underline;
+}
+
+details {
+  margin-top: 20px;
+  max-width: 68ch;
+}
+
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: var(--rim);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+details ol {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 1.4em;
+  list-style: decimal;
+}

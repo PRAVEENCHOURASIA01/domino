@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Domino film</title>
+    <meta name="description" content="Domino in 43 seconds: what one stolen SIM could reach, what a lost phone could lock, and the fixes that help." />
+    <meta name="theme-color" content="#101114" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Domino in 43 seconds" />
+    <meta property="og:description" content="What one stolen SIM could reach, what a lost phone could lock, and the fixes that help." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">Back to Domino</a>
+      <h1>Domino in 43 seconds</h1>
+      <video controls playsinline preload="metadata" poster="/src/film-poster.jpg" width="1920" height="1080" aria-label="The Domino film">
+        <source src="/film/domino.mp4" type="video/mp4" />
+        <track kind="captions" src="/film/domino.vtt" srclang="en" label="English" />
+        <a href="/film/domino.mp4">Download the film</a>
+      </video>
+      <p class="about">Every screen in it is the real app, using made-up sample data. There is music but no speech.</p>
+      <a class="try" href="/">Try it with sample data</a>
+      <details>
+        <summary>The film in words</summary>
+        <ol>
+          <li>Four dominoes stand in a row: SIM card, old Yahoo mail, Gmail and domain registrar. The SIM tips, and each one knocks over the next.</li>
+          <li>Domino opens on 15 sample accounts. Someone picks “SIM stolen”, and 9 of the 15 fall in three waves.</li>
+          <li>They pick “Phone lost”, and all 15 lock. Gmail’s backup codes are inside Bitwarden, and Bitwarden needs Gmail.</li>
+          <li>Three fixes appear. Trying the first one, printing Gmail’s backup codes, brings 15 down to 7.</li>
+          <li>Domino also shows the fixes it rejected, because they could lock you out.</li>
+          <li>No sign-up, no ads, no tracking. It works offline, and everything stays on your device.</li>
+        </ol>
+      </details>
+    </main>
+    <script type="module" src="/src/film.ts"></script>
+  </body>
+</html>

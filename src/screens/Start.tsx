@@ -5,6 +5,7 @@ import { scenariosFor } from '../model/scenarios';
 import { Ring } from '../ring/Ring';
 import { Button } from '../ui/Button';
 import { useNarrow } from '../ui/hooks';
+import poster from '../film-poster.jpg';
 import css from './Start.module.css';
 
 interface Props {
@@ -52,6 +53,17 @@ export function Start({ onSample, onFile, onHand, onOpen, onProof }: Props) {
         <Ring map={map} graph={map.graph} outcome={outcome} step={outcome.waves.length} compact={narrow} />
         <figcaption>Sample data: someone gets one SIM, and <b>{outcome.count} of {outcome.total}</b> accounts could fall.</figcaption>
       </figure>
+      {/* A link, not a player: a video loading here would be a request after the page has loaded. */}
+      <a className={css.film} href="/film.html">
+        <span className={css.poster}>
+          <img src={poster} alt="" width="1280" height="720" />
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" /><path d="M26 20.5v23L45 32z" /></svg>
+        </span>
+        <span>
+          <strong>Watch Domino in 43 seconds</strong>
+          <span>One stolen SIM, one lost phone, and what helps. Opens on its own page.</span>
+        </span>
+      </a>
     </main>
   );
 }
