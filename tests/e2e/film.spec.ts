@@ -23,8 +23,9 @@ test('the start screen leads to the film, which plays under the real security po
     if (!video.canPlayType('video/mp4; codecs="avc1.64002a, mp4a.40.2"')) return 'no codec';
     video.muted = true;
     await video.play();
-    await new Promise((done) => setTimeout(done, 700));
-    return video.currentTime > 0.2 && Math.round(video.duration) === 43 ? 'plays' : `stuck at ${video.currentTime} of ${video.duration}`;
+    // A full second has to play. How soon it starts depends on the network, so allow time for that.
+    for (let i = 0; i < 100 && video.currentTime < 1; i++) await new Promise((done) => setTimeout(done, 100));
+    return video.currentTime >= 1 && Math.round(video.duration) === 43 ? 'plays' : `stuck at ${video.currentTime} of ${video.duration}`;
   });
   test.info().annotations.push({ type: 'film', description: plays });
   expect(['plays', 'no codec']).toContain(plays);
